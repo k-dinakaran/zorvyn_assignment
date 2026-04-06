@@ -432,8 +432,8 @@ Call Protected APIs
 ## Clone Repository
 
 ```
-git clone <repository_url>
-cd finance-dashboard
+git clone https://github.com/k-dinakaran/zorvyn_assignment.git
+cd zorvyn_assignment
 ```
 
 ## Create Virtual Environment
