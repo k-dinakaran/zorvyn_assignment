@@ -321,6 +321,87 @@ GET /records?end_date=2024-12-31
 
 ---
 
+# Authentication Flow
+
+This API uses **JWT Authentication**. Follow the steps below to access protected endpoints.
+
+## Step 1: Login
+
+Call the login endpoint:
+
+```
+POST /auth/login
+```
+
+Request Body:
+
+```json
+{
+  "email": "user@test.com",
+  "password": "password"
+}
+```
+
+---
+
+## Step 2: Generate Access Token
+
+If login is successful, the API returns:
+
+```json
+{
+  "access_token": "your_access_token_here",
+  "token_type": "bearer"
+}
+```
+
+---
+
+## Step 3: Copy Access Token
+
+Copy the `access_token` from the response.
+
+---
+
+## Step 4: Authorize in Swagger
+
+1. Open Swagger UI
+2. Click **Authorize 🔒**
+3. Paste token:
+
+```
+Bearer your_access_token_here
+```
+
+4. Click **Authorize**
+
+---
+
+## Step 5: Call Protected APIs
+
+Now you can access protected endpoints:
+
+* `/users`
+* `/records`
+* `/dashboard`
+
+---
+
+## Authentication Flow
+
+```
+Login
+↓
+Generate Access Token
+↓
+Copy Access Token
+↓
+Paste in Authorization
+↓
+Call Protected APIs
+```
+
+
 # Database Schema
 
 ## Users Table
@@ -390,8 +471,8 @@ pip install -r requirements.txt
 Create `.env` file:
 
 ```
-DATABASE_URL=postgresql://postgres:postgre123@localhost:5432/finance_dashboard
-SECRET_KEY=your_super_secret_key
+DATABASE_URL=your_database_url_here
+SECRET_KEY=your_secret_key_here
 ALGORITHM=HS256
 ACCESS_TOKEN_EXPIRE_MINUTES=30
 ```
