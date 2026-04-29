@@ -432,7 +432,7 @@ Call Protected APIs
 ## Clone Repository
 
 ```
-git clone https://github.com/k-dinakaran/zorvyn_assignment.git
+git clone https://github.com/k-dinakaran/Finance-Dashboard-Backend-API.git
 cd zorvyn_assignment
 ```
 
